@@ -209,11 +209,11 @@ export function OwnerBoxClient({
         <div
           role="tablist"
           aria-label="Owner views"
-          className="relative grid grid-cols-2 rounded-full p-1 bg-[#eee5d7] w-[228px]"
+          className="relative grid grid-cols-2 rounded-full p-0.5 sm:p-1 bg-[#eee5d7] w-[190px] sm:w-[214px]"
         >
           <span
             aria-hidden="true"
-            className={`absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#fffdf8] shadow-[0_1px_4px_rgba(86,57,36,0.16)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`absolute top-0.5 bottom-0.5 left-0.5 sm:top-1 sm:bottom-1 sm:left-1 w-[calc(50%-2px)] sm:w-[calc(50%-4px)] rounded-full bg-[#fffdf8] shadow-[0_1px_4px_rgba(86,57,36,0.16)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               activeTab === "studio" ? "translate-x-full" : "translate-x-0"
             }`}
           />
@@ -222,7 +222,7 @@ export function OwnerBoxClient({
             role="tab"
             aria-selected={activeTab === "inbox"}
             onClick={() => setActiveTab("inbox")}
-            className={`relative z-10 py-2 rounded-full text-xs font-medium transition-colors duration-200 ${
+            className={`relative z-10 py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-colors duration-200 ${
               activeTab === "inbox"
                 ? "text-[#731920]"
                 : "text-[#731920]/70 hover:text-[#731920]"
@@ -235,7 +235,7 @@ export function OwnerBoxClient({
             role="tab"
             aria-selected={activeTab === "studio"}
             onClick={() => setActiveTab("studio")}
-            className={`relative z-10 py-2 rounded-full text-xs font-medium transition-colors duration-200 ${
+            className={`relative z-10 py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-colors duration-200 ${
               activeTab === "studio"
                 ? "text-[#731920]"
                 : "text-[#731920]/70 hover:text-[#731920]"

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import React from "react";
-import { NavMyBoxesLink } from "./NavMyBoxesLink";
 
 interface NavProps {
   rightAction?: React.ReactNode;
@@ -33,15 +32,12 @@ export function Nav({ rightAction }: NavProps) {
         {rightAction ? (
           <div>{rightAction}</div>
         ) : (
-          <div className="flex items-center gap-3">
-            <NavMyBoxesLink />
-            <Link
-              href="/create"
-              className="text-xs sm:text-sm font-medium text-[#23201C]/80 hover:text-[#731920] transition-colors"
-            >
-              Open a box
-            </Link>
-          </div>
+          <Link
+            href="/create"
+            className="text-xs sm:text-sm font-medium text-[#23201C]/80 hover:text-[#731920] transition-colors"
+          >
+            Open a box
+          </Link>
         )}
       </nav>
     </header>

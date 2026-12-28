@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { DEFAULT_PROMPT, DEFAULT_UNLOCK_AT, PaperColor } from "@/lib/constants";
@@ -73,10 +73,10 @@ export default function CreatePage() {
     }
   }
 
-  const origin =
-    typeof window !== "undefined"
-      ? window.location.origin
-      : "https://stillpost.app";
+  const [origin, setOrigin] = useState("");
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
   const publicUrl = created ? `${origin}/u/${created.slug}` : "";
   const privateUrl = created ? `${origin}/open/${created.privateKey}` : "";
 
@@ -249,6 +249,7 @@ export default function CreatePage() {
         <section className="pt-2">
           <postmark-invite
             ref={inviteRef}
+            suppressHydrationWarning
             public-url={publicUrl}
             recipient={name.trim()}
           />
