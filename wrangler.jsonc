@@ -3,6 +3,7 @@
   "name": "stillpost",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-03-01",
+  "keep_vars": true,
   "compatibility_flags": [
     "nodejs_compat",
     "global_fetch_strictly_public"
