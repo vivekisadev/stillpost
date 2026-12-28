@@ -185,28 +185,28 @@ export default function CreatePage() {
           </form>
         ) : (
           /* Private key warning + quick links after saving */
-          <div className="rounded-2xl border border-[#731920]/30 bg-[#FBF8F1] p-5 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
+          <div className="rounded-2xl border border-[#731920]/30 bg-[#FBF8F1] p-4 sm:p-5 space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div className="space-y-0.5">
                 <p className="text-sm font-semibold text-[#731920]">
-                  Your letterbox is ready — save your private key
+                  Your letterbox is ready. Save your private key.
                 </p>
                 <p className="text-xs text-[#6C655D]">
                   Use this private link to open your notes after midnight.
                 </p>
               </div>
-              <div className="flex items-center gap-3 text-xs">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <Link
                   href={`/u/${created.slug}`}
-                  className="text-[#6C655D] hover:text-[#23201C] underline underline-offset-4"
+                  className="inline-flex items-center justify-center rounded-full border border-[#23201C]/20 bg-[#F7F3EA] text-[#23201C] text-xs font-medium px-3.5 py-1.5 hover:bg-[#EFE9DC] transition-colors"
                 >
-                  View public box
+                  Public box
                 </Link>
                 <Link
                   href={`/open/${created.privateKey}`}
-                  className="text-[#731920] font-medium hover:opacity-80"
+                  className="inline-flex items-center justify-center rounded-full bg-[#731920] text-[#FBF8F1] text-xs font-medium px-3.5 py-1.5 hover:bg-[#5D1218] transition-colors"
                 >
-                  Open sealed box →
+                  Open letterbox
                 </Link>
               </div>
             </div>
@@ -214,11 +214,11 @@ export default function CreatePage() {
             <button
               type="button"
               onClick={copyPrivateKey}
-              className="w-full text-left rounded-xl bg-[#F7F3EA] hover:bg-[#EFE9DC] active:scale-[0.99] border border-[#23201C]/12 px-3 py-2.5 text-xs text-[#23201C] break-all font-mono transition-all flex items-center justify-between gap-2"
+              className="w-full text-left rounded-xl bg-[#F7F3EA] hover:bg-[#EFE9DC] active:scale-[0.99] border border-[#23201C]/12 px-3 py-2 text-[11px] sm:text-xs text-[#23201C] break-all font-mono transition-all flex items-center justify-between gap-2"
               title="Tap to copy private key"
             >
-              <span className="min-w-0 break-all">{privateUrl}</span>
-              <span className="shrink-0 font-sans text-[10px] uppercase tracking-[0.12em] font-semibold text-[#731920]">
+              <span className="min-w-0 break-all line-clamp-2">{privateUrl}</span>
+              <span className="shrink-0 font-sans text-[10px] uppercase tracking-[0.1em] font-semibold text-[#731920]">
                 {copiedPrivate ? "Copied!" : "Tap to copy"}
               </span>
             </button>
@@ -227,7 +227,7 @@ export default function CreatePage() {
               <button
                 type="button"
                 onClick={copyPrivateKey}
-                className="rounded-full bg-[#23201C] text-[#FBF8F1] font-medium text-xs py-2 px-4 hover:opacity-90"
+                className="rounded-full bg-[#23201C] text-[#FBF8F1] font-medium text-xs py-1.5 px-3.5 hover:opacity-90"
               >
                 {copiedPrivate ? "Copied key!" : "Copy private key"}
               </button>
@@ -237,7 +237,7 @@ export default function CreatePage() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-[#23201C]/20 bg-[#F7F3EA] text-[#23201C] font-medium text-xs py-2 px-4 hover:bg-[#EFE9DC]"
+                className="rounded-full border border-[#23201C]/20 bg-[#F7F3EA] text-[#23201C] font-medium text-xs py-1.5 px-3.5 hover:bg-[#EFE9DC]"
               >
                 Send key to my WhatsApp
               </a>
