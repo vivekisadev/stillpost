@@ -38,9 +38,10 @@ export async function POST(request: Request) {
     );
   } catch (err) {
     console.error("POST /api/boxes error:", err);
-    return NextResponse.json(
-      { error: "Could not create your letterbox. Please try again." },
-      { status: 500 }
-    );
+    const msg =
+      err instanceof Error && err.message.includes("DATABASE_URL")
+        ? "Server database configuration is missing (DATABASE_URL)."
+        : "Could not create your letterbox. Please try again.";
+    return NextResponse.json({ error: msg }, { status: 500 });
   }
 }

@@ -1,4 +1,5 @@
 import { neon } from "@neondatabase/serverless";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import crypto from "crypto";
 import fs from "fs";
 import path from "path";
@@ -60,10 +61,27 @@ export type OwnerBoxResponse =
       letters: Omit<LetterRecord, "box_id">[];
     };
 
-function getSql() {
-  const url = process.env.DATABASE_URL;
-  if (!url) return null;
-  return neon(url);
+async function resolveDatabaseUrl(): Promise<string | undefined> {
+  if (process.env.DATABASE_URL) {
+    return process.env.DATABASE_URL;
+  }
+  try {
+    const ctx = await getCloudflareContext({ async: true });
+    const cfUrl = (ctx?.env as Record<string, string | undefined> | undefined)
+      ?.DATABASE_URL;
+    if (cfUrl) return cfUrl;
+  } catch {
+    // Not running inside Cloudflare Workers
+  }
+  return undefined;
+}
+
+async function resolveSql() {
+  const url = await resolveDatabaseUrl();
+  if (!url && process.env.NODE_ENV === "production") {
+    throw new Error("DATABASE_URL is required in production.");
+  }
+  return url ? neon(url) : null;
 }
 
 // Local dev-only JSON store when DATABASE_URL is not yet configured
@@ -90,12 +108,6 @@ function writeDevStore(store: DevStore) {
   fs.writeFileSync(DEV_STORE_PATH, JSON.stringify(store, null, 2), "utf8");
 }
 
-function assertDbOrDev() {
-  if (!process.env.DATABASE_URL && process.env.NODE_ENV === "production") {
-    throw new Error("DATABASE_URL is required in production.");
-  }
-}
-
 export async function createBox(input: {
   slug: string;
   name: string;
@@ -104,8 +116,7 @@ export async function createBox(input: {
   keyHash: string;
   unlockAt: string;
 }): Promise<BoxRecord> {
-  assertDbOrDev();
-  const sql = getSql();
+  const sql = await resolveSql();
   if (sql) {
     const rows = (await sql`
       insert into boxes (slug, name, prompt, paper, key_hash, unlock_at)
@@ -140,8 +151,7 @@ export async function getPublicBoxBySlug(slug: string): Promise<{
   unlock_at: string;
   count: number;
 } | null> {
-  assertDbOrDev();
-  const sql = getSql();
+  const sql = await resolveSql();
   if (sql) {
     const rows = (await sql`
       select
@@ -192,8 +202,7 @@ export async function createLetter(input: {
   signature: string | null;
   stamp: StampId;
 }): Promise<{ id: string; created_at: string }> {
-  assertDbOrDev();
-  const sql = getSql();
+  const sql = await resolveSql();
   if (sql) {
     const rows = (await sql`
       insert into letters (box_id, type, message, why, signature, stamp)
@@ -223,8 +232,7 @@ export async function createLetter(input: {
 export async function getOwnerBoxByKeyHash(
   keyHash: string
 ): Promise<OwnerBoxResponse | null> {
-  assertDbOrDev();
-  const sql = getSql();
+  const sql = await resolveSql();
   if (sql) {
     const boxes = (await sql`
       select id, slug, name, prompt, paper, unlock_at
@@ -332,8 +340,7 @@ export async function markLetterOpened(
   letterId: string,
   keyHash: string
 ): Promise<boolean> {
-  assertDbOrDev();
-  const sql = getSql();
+  const sql = await resolveSql();
   if (sql) {
     const rows = (await sql`
       update letters l
@@ -364,8 +371,7 @@ export async function deleteLetterForOwner(
   letterId: string,
   keyHash: string
 ): Promise<boolean> {
-  assertDbOrDev();
-  const sql = getSql();
+  const sql = await resolveSql();
   if (sql) {
     const rows = (await sql`
       delete from letters l
@@ -391,8 +397,7 @@ export async function deleteLetterForOwner(
 }
 
 export async function deleteBoxByKeyHash(keyHash: string): Promise<boolean> {
-  assertDbOrDev();
-  const sql = getSql();
+  const sql = await resolveSql();
   if (sql) {
     const rows = (await sql`
       delete from boxes
