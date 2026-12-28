@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -5,6 +6,35 @@ import { connection } from "next/server";
 import { Nav } from "@/components/Nav";
 import { WriteCardClient } from "@/components/WriteCardClient";
 import { getPublicBoxBySlug } from "@/lib/db";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const box = await getPublicBoxBySlug(slug);
+  if (!box) {
+    return { title: "Letterbox not found" };
+  }
+  const title = `Write to ${box.name}`;
+  const description = `"${box.prompt}" Seal a card for ${box.name} before midnight on Stillpost.`;
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Stillpost`,
+      description,
+      images: [`/api/og/${box.slug}`],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | Stillpost`,
+      description,
+      images: [`/api/og/${box.slug}`],
+    },
+  };
+}
 
 async function WritePageContent({
   params,

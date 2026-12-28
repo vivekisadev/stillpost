@@ -7,14 +7,24 @@ import { OwnerBoxClient } from "@/components/OwnerBoxClient";
 import { getOwnerBoxByKeyHash } from "@/lib/db";
 import { hashPrivateKey } from "@/lib/validate";
 
-export const metadata: Metadata = {
-  title: "Your Letterbox — Stillpost",
-  robots: {
-    index: false,
-    follow: false,
-  },
-  referrer: "no-referrer",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ key: string }>;
+}): Promise<Metadata> {
+  const { key } = await params;
+  const data = await getOwnerBoxByKeyHash(hashPrivateKey(key));
+  return {
+    title: data ? `${data.box.name}'s Letterbox` : "Your Letterbox",
+    description:
+      "Your private Stillpost letterbox. View sealed arrivals before midnight and open every note once the countdown ends.",
+    robots: {
+      index: false,
+      follow: false,
+    },
+    referrer: "no-referrer",
+  };
+}
 
 async function OpenBoxContent({
   params,

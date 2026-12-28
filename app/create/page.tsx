@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { DEFAULT_PROMPT, DEFAULT_UNLOCK_AT, PaperColor } from "@/lib/constants";
+import { saveBoxToBrowser } from "@/lib/saved-boxes";
 
 interface CreatedResult {
   slug: string;
@@ -57,7 +58,14 @@ export default function CreatePage() {
         setError(data.error ?? "Could not create letterbox.");
         return;
       }
-      setCreated(data as CreatedResult);
+      const createdResult = data as CreatedResult;
+      setCreated(createdResult);
+      saveBoxToBrowser({
+        slug: createdResult.slug,
+        name: name.trim(),
+        privateKey: createdResult.privateKey,
+        unlockAt: unlockIso,
+      });
     } catch {
       setError("Network error. Please try again.");
     } finally {

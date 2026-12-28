@@ -38,20 +38,37 @@ const tiroHindi = Tiro_Devanagari_Hindi({
 });
 
 export const metadata: Metadata = {
-  title: "Stillpost — Write them something they'll keep.",
+  title: {
+    default: "Stillpost | Write them something they will keep",
+    template: "%s | Stillpost",
+  },
   description:
-    "A small post office for the things people mean but don't say. Sealed cards that open at midnight.",
+    "Stillpost is a quiet digital post office for honest letters, sealed in wax until midnight. Open your own letterbox in seconds, share it on your story, and keep every note friends write for you.",
+  keywords: [
+    "Stillpost",
+    "digital letterbox",
+    "midnight letters",
+    "New Year cards",
+    "keepable notes",
+    "story link",
+    "WhatsApp story",
+    "Instagram story",
+  ],
+  authors: [{ name: "Vivek", url: "https://thisisvivek.in" }],
+  creator: "Vivek",
   openGraph: {
-    title: "Stillpost — Write them something they'll keep.",
+    title: "Stillpost | Write them something they will keep",
     description:
-      "A small post office for the things people mean but don't say. Sealed cards that open at midnight.",
+      "A small post office for the things people mean. Friends drop sealed letters into your letterbox, and every card opens together at midnight.",
+    siteName: "Stillpost",
     type: "website",
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Stillpost — Write them something they'll keep.",
+    title: "Stillpost | Write them something they will keep",
     description:
-      "A small post office for the things people mean but don't say.",
+      "Open your letterbox in seconds, share it on your story, and unseal every letter from your friends at midnight.",
   },
 };
 
@@ -70,7 +87,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fraunces.variable} ${caveat.variable} ${instrumentSans.variable} ${tiroHindi.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col selection:bg-[#C39A55]/30 selection:text-[#F3EBDD]">
-        {children}
+        <div className="flex-1 flex flex-col">{children}</div>
+        <footer className="border-t border-[#23201C]/10 bg-[#F7F3EA]/90 py-6 px-5 text-xs text-[#6C655D]">
+          <div className="mx-auto max-w-[1120px] flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <p>
+              Stillpost is a quiet post office for the things people mean, sealed until midnight.
+            </p>
+            <p>
+              Made with care by{" "}
+              <a
+                href="https://thisisvivek.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#731920] underline decoration-[#731920]/35 underline-offset-4 hover:decoration-[#731920]"
+              >
+                Vivek
+              </a>{" "}
+              for moments worth keeping.
+            </p>
+          </div>
+        </footer>
         <Script src="/postmark/postmark.js" strategy="afterInteractive" />
         <Script src="/postmark/extras.js" strategy="afterInteractive" />
         <Script src="/postmark/inbox.js" strategy="afterInteractive" />

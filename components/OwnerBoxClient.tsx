@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { StampId } from "@/lib/constants";
 import { OwnerBoxResponse } from "@/lib/db";
+import { removeSavedBox, saveBoxToBrowser } from "@/lib/saved-boxes";
 import type {
   PostmarkInboxElement,
   PostmarkWallElement,
@@ -34,6 +35,15 @@ export function OwnerBoxClient({
   const [activeTab, setActiveTab] = useState<"inbox" | "studio">("inbox");
   const [copied, setCopied] = useState(false);
   const [deletingBox, setDeletingBox] = useState(false);
+
+  useEffect(() => {
+    saveBoxToBrowser({
+      slug: data.box.slug,
+      name: data.box.name,
+      privateKey,
+      unlockAt: data.box.unlock_at,
+    });
+  }, [data.box.slug, data.box.name, data.box.unlock_at, privateKey]);
 
   async function refreshBox() {
     const res = await fetch(`/api/open/${encodeURIComponent(privateKey)}`, {
@@ -134,6 +144,7 @@ export function OwnerBoxClient({
       method: "DELETE",
     });
     if (res.ok) {
+      removeSavedBox(privateKey);
       router.push("/");
     } else {
       setDeletingBox(false);

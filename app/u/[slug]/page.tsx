@@ -14,21 +14,24 @@ export async function generateMetadata({
   const { slug } = await params;
   const box = await getPublicBoxBySlug(slug);
   if (!box) {
-    return { title: "Letterbox not found — Stillpost" };
+    return { title: "Letterbox not found" };
   }
 
+  const title = `Write a letter for ${box.name}`;
+  const description = `"${box.prompt}" Seal a heartfelt note in ${box.name}'s Stillpost letterbox before midnight. Only ${box.name} can read it once it opens.`;
+
   return {
-    title: `Leave ${box.name} a note — Stillpost`,
-    description: box.prompt,
+    title,
+    description,
     openGraph: {
-      title: `Leave ${box.name} a note for midnight`,
-      description: box.prompt,
+      title: `${title} | Stillpost`,
+      description,
       images: [`/api/og/${box.slug}`],
     },
     twitter: {
       card: "summary_large_image",
-      title: `Leave ${box.name} a note for midnight`,
-      description: box.prompt,
+      title: `${title} | Stillpost`,
+      description,
       images: [`/api/og/${box.slug}`],
     },
   };

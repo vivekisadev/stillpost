@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { LandingHeroClient } from "@/components/LandingHeroClient";
+import { SavedBoxesSection } from "@/components/SavedBoxesSection";
 
 export default function HomePage() {
   return (
@@ -74,6 +75,9 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Saved Owner Letterboxes on this browser */}
+        <SavedBoxesSection />
+
         {/* Quiet 3-Beat Strip */}
         <section className="pt-8 border-t border-dashed border-[#c3ab94] grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div className="space-y-1.5">
@@ -84,7 +88,7 @@ export default function HomePage() {
               Set your prompt &amp; unlock time
             </p>
             <p className="text-sm text-[#6C655D]">
-              Pick New Year, a 24-hour drop, a birthday, or a farewell—no
+              Pick New Year, a 24-hour drop, a birthday, or a farewell, with no
               account needed.
             </p>
           </div>
