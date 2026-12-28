@@ -1,68 +1,120 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Nav } from "@/components/Nav";
+import { LandingHeroClient } from "@/components/LandingHeroClient";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div className="min-h-dvh flex flex-col pb-16">
+      <Nav />
+
+      <main className="flex-1 mx-auto w-full max-w-[1120px] px-5 pt-6 sm:pt-12 space-y-12">
+        {/* Editorial Hero Split */}
+        <section className="grid grid-cols-1 md:grid-cols-[46%_54%] gap-6 md:gap-4 items-center">
+          <div className="space-y-6 md:pl-4 z-10 text-center md:text-left">
+            <div className="inline-flex md:flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[2.2px] text-[#946841] justify-center md:justify-start">
+              <span className="w-8 h-[1px] bg-[#b38963]" />
+              <span>Private correspondence</span>
+              <span className="w-8 h-[1px] bg-[#b38963] md:hidden" />
+            </div>
+
+            <h1 className="font-headline text-[44px] sm:text-[64px] lg:text-[82px] leading-[1.03] tracking-[-0.04em] text-[#351e1c]">
+              A little letter
+              <br />
+              for{" "}
+              <em className="font-display-italic not-italic text-[#651723] relative inline-block whitespace-nowrap">
+                you
+                <svg
+                  className="pen-underline absolute w-[104%] left-0 top-[94%]"
+                  viewBox="0 0 260 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 18Q90 -4 252 10Q227 7 130 20"
+                    stroke="#b6573c"
+                    strokeLinecap="round"
+                    strokeWidth="3"
+                  />
+                </svg>
+              </em>
+            </h1>
+
+            <p className="text-[16px] sm:text-[17px] leading-[1.58] text-[#694e43] max-w-[360px] mx-auto md:mx-0">
+              Share a memory or a few kind words. Only they can break the wax
+              seal and read your letter after midnight.
+            </p>
+
+            <div className="pt-1 flex flex-col items-center md:items-start gap-3">
+              <Link
+                href="/create"
+                className="group inline-flex items-center justify-center gap-5 rounded-full bg-[#781b2b] hover:bg-[#61101e] active:scale-[0.98] text-[#fff8ec] font-headline italic text-[21px] min-h-[56px] px-8 shadow-[0_4px_12px_rgba(107,25,35,0.2),inset_0_1px_1px_rgba(255,255,255,0.28)] transition-all"
+              >
+                <span>Open a letterbox</span>
+                <svg
+                  width="24"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  className="transition-transform duration-300 group-hover:translate-x-1.5"
+                  aria-hidden="true"
+                >
+                  <path d="M1 8.5h21M14.5 2l7.5 6.5-7.5 6.5" />
+                </svg>
+              </Link>
+              <span className="text-xs text-[#765c50]">
+                Under a minute • No sign-up required
+              </span>
+            </div>
+          </div>
+
+          {/* Animated 3-Envelope Fan + Swatches */}
+          <div>
+            <LandingHeroClient />
+          </div>
+        </section>
+
+        {/* Quiet 3-Beat Strip */}
+        <section className="pt-8 border-t border-dashed border-[#c3ab94] grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div className="space-y-1.5">
+            <p className="text-[11px] uppercase tracking-[0.16em] text-[#731920] font-semibold">
+              01 · Open a box
+            </p>
+            <p className="font-headline italic text-xl text-[#23201C]">
+              Set your prompt &amp; unlock time
+            </p>
+            <p className="text-sm text-[#6C655D]">
+              Pick New Year, a 24-hour drop, a birthday, or a farewell—no
+              account needed.
+            </p>
+          </div>
+
+          <div className="space-y-1.5">
+            <p className="text-[11px] uppercase tracking-[0.16em] text-[#731920] font-semibold">
+              02 · Share anywhere
+            </p>
+            <p className="font-headline italic text-xl text-[#23201C]">
+              Built for Stories, WhatsApp &amp; X
+            </p>
+            <p className="text-sm text-[#6C655D]">
+              Download a 1080×1920 Story card with room for your link sticker
+              and watch envelopes arrive.
+            </p>
+          </div>
+
+          <div className="space-y-1.5">
+            <p className="text-[11px] uppercase tracking-[0.16em] text-[#731920] font-semibold">
+              03 · Break the seal
+            </p>
+            <p className="font-headline italic text-xl text-[#23201C]">
+              Locked until the last second
+            </p>
+            <p className="text-sm text-[#6C655D]">
+              Before unlock, only stamps and note categories are visible. Save
+              your favourite cards as images.
+            </p>
+          </div>
+        </section>
       </main>
     </div>
   );
